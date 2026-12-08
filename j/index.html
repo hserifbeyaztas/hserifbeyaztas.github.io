@@ -33,6 +33,14 @@
   <p data-t="lead"></p>
   <div class="code" id="codeBox" hidden><small data-t="code"></small><strong id="code"></strong></div>
 
+  <div id="openBox" class="step" hidden>
+    <div style="flex:1">
+      <h2 data-t="haveApp"></h2>
+      <p data-t="haveAppNote"></p>
+      <a class="btn" id="openApp" href="#" data-t="openApp"></a>
+    </div>
+  </div>
+
   <section id="ios">
     <div class="step">
       <div class="num">1</div>
@@ -73,6 +81,9 @@
       step2Button: "Open the Golfora invite",
       androidTitle: "Golfora for Android is coming soon",
       androidNote: "For now Golfora is available on iPhone.",
+      haveApp: "Golfora already installed?",
+      haveAppNote: "Open the invite in the app.",
+      openApp: "Open in Golfora",
       after: "After installing, scan the QR code again with the camera, or open Golfora and enter the code under Join a round. The code is valid for 15 minutes; if it has expired, ask for a new one."
     },
     tr: {
@@ -87,6 +98,9 @@
       step2Button: "Golfora davetini aç",
       androidTitle: "Golfora Android'e yakında geliyor",
       androidNote: "Şimdilik Golfora iPhone'da kullanılabiliyor.",
+      haveApp: "Golfora zaten yüklü mü?",
+      haveAppNote: "Daveti uygulamada aç.",
+      openApp: "Golfora'da aç",
       after: "Yükledikten sonra QR kodunu kamerayla yeniden okut ya da Golfora'yı açıp Tura katıl ekranına kodu yaz. Kod 15 dakika geçerlidir; süresi dolduysa yeni kod iste."
     }
   };
@@ -102,6 +116,10 @@
   if (code.length === 8) {
     document.getElementById('code').textContent = code.slice(0, 4) + ' ' + code.slice(4);
     document.getElementById('codeBox').hidden = false;
+    // When iOS showed this page although the app is installed (link typed, or Safari chosen
+    // before), the app's own scheme opens the same invite.
+    document.getElementById('openApp').href = 'playgolf://j?c=' + code;
+    document.getElementById('openBox').hidden = false;
   }
   if (/android/i.test(navigator.userAgent)) {
     document.getElementById('ios').hidden = true;
