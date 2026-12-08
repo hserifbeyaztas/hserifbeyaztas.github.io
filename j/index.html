@@ -117,8 +117,9 @@
     document.getElementById('code').textContent = code.slice(0, 4) + ' ' + code.slice(4);
     document.getElementById('codeBox').hidden = false;
     // When iOS showed this page although the app is installed (link typed, or Safari chosen
-    // before), the app's own scheme opens the same invite.
-    document.getElementById('openApp').href = 'playgolf://j?c=' + code;
+    // before), the app's own scheme opens the same invite. The path goes after "///": iOS drops a
+    // scheme link's host ("playgolf://j?c=" arrived as "playgolf:///?c=", Unmatched Route).
+    document.getElementById('openApp').href = 'playgolf:///join?code=' + code;
     document.getElementById('openBox').hidden = false;
   }
   if (/android/i.test(navigator.userAgent)) {
