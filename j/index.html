@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Golfora</title>
+<style>
+  :root { --accent:#0B6B3F; --accent-soft:#E3F1E8; --ink:#0D1B14; --muted:#4A5A50; --ground:#F5F7F4; --line:#E1E6E2; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--ground); color:var(--ink); }
+  main { max-width: 440px; margin: 0 auto; padding: 32px 20px 48px; }
+  .brand { font-weight: 800; font-size: 22px; color: var(--accent); letter-spacing: -0.3px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 20px 0 8px; }
+  p { color: var(--muted); font-size: 16px; line-height: 1.45; margin: 0 0 16px; }
+  .code { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; text-align:center; margin: 20px 0 28px; }
+  .code small { display:block; color:var(--muted); font-size:13px; margin-bottom:6px; }
+  .code strong { font-size: 34px; letter-spacing: 4px; font-variant-numeric: tabular-nums; }
+  .step { display:flex; gap:14px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px; }
+  .num { flex:none; width:32px; height:32px; border-radius:16px; background:var(--accent-soft); color:var(--accent); font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .step h2 { font-size:17px; margin: 4px 0 4px; }
+  .step p { font-size:14px; margin: 0 0 12px; }
+  a.btn { display:block; text-align:center; min-height:48px; line-height:48px; border-radius:12px; background:var(--accent); color:#fff; font-weight:700; text-decoration:none; font-size:16px; }
+  a.btn.secondary { background:var(--accent-soft); color:var(--accent); }
+  .after { margin-top: 24px; font-size: 14px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">Golfora</div>
+  <h1 data-t="title"></h1>
+  <p data-t="lead"></p>
+  <div class="code" id="codeBox" hidden><small data-t="code"></small><strong id="code"></strong></div>
+
+  <section id="ios">
+    <div class="step">
+      <div class="num">1</div>
+      <div style="flex:1">
+        <h2 data-t="step1"></h2>
+        <p data-t="step1Note"></p>
+        <a class="btn secondary" href="https://apps.apple.com/app/testflight/id899247664" data-t="step1Button"></a>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div style="flex:1">
+        <h2 data-t="step2"></h2>
+        <p data-t="step2Note"></p>
+        <a class="btn" href="https://testflight.apple.com/join/GD367v9D" data-t="step2Button"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="android" hidden>
+    <div class="step"><div style="flex:1"><h2 data-t="androidTitle"></h2><p data-t="androidNote"></p></div></div>
+  </section>
+
+  <p class="after" data-t="after"></p>
+</main>
+<script>
+  // Texts: tr and en for now; the other 10 languages are generated from src/i18n/locales later.
+  var T = {
+    en: {
+      title: "You're invited to a flight",
+      lead: "Join the round in Golfora and keep score with your playing partners.",
+      code: "Invite code",
+      step1: "Install TestFlight",
+      step1Note: "Golfora is in testing. Skip this step if TestFlight is already on your iPhone.",
+      step1Button: "TestFlight on the App Store",
+      step2: "Install Golfora in TestFlight",
+      step2Note: "Open the invite and tap Accept, then Install.",
+      step2Button: "Open the Golfora invite",
+      androidTitle: "Golfora for Android is coming soon",
+      androidNote: "For now Golfora is available on iPhone.",
+      after: "After installing, scan the QR code again with the camera, or open Golfora and enter the code under Join a round. The code is valid for 15 minutes; if it has expired, ask for a new one."
+    },
+    tr: {
+      title: "Bir flight'a davet edildin",
+      lead: "Golfora'da tura katıl, skorunu oyun arkadaşlarınla birlikte tut.",
+      code: "Davet kodu",
+      step1: "TestFlight'ı yükle",
+      step1Note: "Golfora test aşamasında. TestFlight iPhone'unda zaten varsa bu adımı geç.",
+      step1Button: "App Store'da TestFlight",
+      step2: "Golfora'yı TestFlight'ta yükle",
+      step2Note: "Daveti aç, Kabul Et'e, ardından Yükle'ye dokun.",
+      step2Button: "Golfora davetini aç",
+      androidTitle: "Golfora Android'e yakında geliyor",
+      androidNote: "Şimdilik Golfora iPhone'da kullanılabiliyor.",
+      after: "Yükledikten sonra QR kodunu kamerayla yeniden okut ya da Golfora'yı açıp Tura katıl ekranına kodu yaz. Kod 15 dakika geçerlidir; süresi dolduysa yeni kod iste."
+    }
+  };
+  var lang = (navigator.languages || [navigator.language || 'en'])
+    .map(function (l) { return String(l).slice(0, 2).toLowerCase(); })
+    .filter(function (l) { return T[l]; })[0] || 'en';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[lang][el.getAttribute('data-t')]; });
+
+  // The code only shows here; the page sends it nowhere.
+  var raw = new URLSearchParams(location.search).get('c') || '';
+  var code = raw.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '');
+  if (code.length === 8) {
+    document.getElementById('code').textContent = code.slice(0, 4) + ' ' + code.slice(4);
+    document.getElementById('codeBox').hidden = false;
+  }
+  if (/android/i.test(navigator.userAgent)) {
+    document.getElementById('ios').hidden = true;
+    document.getElementById('android').hidden = false;
+  }
+</script>
+</body>
+</html>

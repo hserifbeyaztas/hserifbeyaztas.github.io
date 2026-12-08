@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "TQN38A6448.com.hserifbeyaztas.golf",
+          "TQN38A6448.com.hserifbeyaztas.golf.dev"
+        ],
+        "components": [
+          { "/": "/j/*", "comment": "Flight invite: /j/?c=<8-character code>" }
+        ]
+      }
+    ]
+  }
+}
